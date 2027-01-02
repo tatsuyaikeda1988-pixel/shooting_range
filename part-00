@@ -604,21 +604,6 @@
       #dlneed { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1.5px;
         background: #fff; box-shadow: 0 0 5px rgba(255,255,255,.9); }
       #dlneedlabel { font-size: 9.5px; color: #fff; font-weight: 700; margin-top: 2px; text-align: right; }
-      #dlcraft { display: none; position: fixed; left: 50%; transform: translateX(-50%); z-index: 24;
-        bottom: calc(var(--bottom-inset, 0px) + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 238px);
-        gap: 6px; width: min(430px, 94vw); }
-      #dlcraft button { flex: 1; font-family: inherit; font-size: 11px; font-weight: 800; line-height: 1.3;
-        color: #ffe9c4; background: rgba(30, 24, 12, .88); border: 1px solid rgba(255,200,110,.55);
-        border-radius: 10px; padding: 7px 4px; cursor: pointer; touch-action: manipulation; }
-      #dlcraft button:disabled { opacity: .38; }
-      #dlcraft button small { display: block; font-size: 9.5px; font-weight: 700; color: #d8c9a0; }
-      #dlskip { display: none; position: fixed; right: 10px; z-index: 24;
-        top: calc(var(--top-inset, 0px) + 132px); font-family: inherit; font-size: 11px; font-weight: 800;
-        color: #dfe8ff; background: rgba(16, 22, 38, .85); border: 1px solid rgba(160,190,255,.55);
-        border-radius: 999px; padding: 7px 12px; cursor: pointer; touch-action: manipulation; }
-      .dl-marker { position: fixed; z-index: 21; pointer-events: none; transform: translate(-50%, -100%);
-        font-size: 10.5px; font-weight: 900; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.95);
-        background: rgba(8,10,8,.55); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
       #dlresult { display: none; position: fixed; inset: 0; z-index: 40; align-items: center; justify-content: center;
         background: rgba(4, 6, 8, .55); }
       #dlresult .dl-card { width: min(360px, 90vw); background: rgba(14, 18, 16, .96);
@@ -630,6 +615,44 @@
         border-radius: 12px; padding: 12px 6px; touch-action: manipulation; }
       #dlretry { background: #f2c14e; color: #241a04; border: none; }
       #dlhome { background: rgba(255,255,255,.1); color: #f2efe4; border: 1px solid rgba(255,255,255,.35); }
+
+      #dlact { display:none; position:fixed; left:50%; transform:translateX(-50%); z-index:25;
+        bottom:calc(var(--bottom-inset,0px) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 226px);
+        font-family:inherit; font-size:14px; font-weight:900; color:#241a04; background:#f2c14e;
+        border:none; border-radius:999px; padding:12px 22px; cursor:pointer; touch-action:manipulation;
+        box-shadow:0 4px 16px rgba(0,0,0,.45); max-width:92vw; }
+      #dlchannel { display:none; position:fixed; left:50%; transform:translateX(-50%); z-index:25;
+        bottom:calc(var(--bottom-inset,0px) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 226px);
+        width:min(300px,80vw); background:rgba(8,12,10,.82); border:1px solid rgba(255,255,255,.3);
+        border-radius:12px; padding:9px 12px; color:#f2efe4; pointer-events:none; }
+      #dlchlabel { font-size:12.5px; font-weight:800; margin-bottom:6px; }
+      #dlchbar { height:9px; border-radius:5px; background:rgba(255,255,255,.16); overflow:hidden; }
+      #dlchfill { height:100%; width:0%; background:#f2c14e; }
+      #dltools { display:none; position:fixed; right:10px; z-index:24; flex-direction:column; gap:6px;
+        bottom:calc(var(--bottom-inset,0px) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 226px); }
+      #dltools button { font-family:inherit; font-size:12px; font-weight:900; color:#ffe9c4;
+        background:rgba(20,26,20,.9); border:1px solid rgba(190,220,170,.55); border-radius:999px;
+        padding:9px 14px; cursor:pointer; touch-action:manipulation; }
+      #dltools button.on { background:#f2c14e; color:#241a04; }
+      #dlmenu, #dlmap { display:none; position:fixed; inset:0; z-index:38; align-items:flex-end; justify-content:center;
+        background:rgba(4,6,8,.5); }
+      #dlmenu .dl-sheet, #dlmap .dl-sheet { width:min(460px,96vw); max-height:78vh; overflow-y:auto;
+        background:rgba(14,18,16,.97); border:1px solid rgba(255,210,140,.45); border-bottom:none;
+        border-radius:18px 18px 0 0; padding:14px 14px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))); color:#f2efe4; }
+      .dl-sheet-h { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;
+        font-size:16px; font-weight:900; }
+      .dl-sheet-h button { font-family:inherit; font-size:12.5px; font-weight:800; color:#f2efe4;
+        background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.35); border-radius:999px;
+        padding:7px 14px; cursor:pointer; touch-action:manipulation; }
+      .dl-job { display:block; width:100%; text-align:left; font-family:inherit; cursor:pointer;
+        background:rgba(255,255,255,.06); border:1px solid rgba(255,210,140,.35); border-radius:12px;
+        padding:10px 12px; margin-bottom:8px; color:#f2efe4; touch-action:manipulation; }
+      .dl-job:disabled { opacity:.45; cursor:default; }
+      .dl-job-t { display:block; font-size:14.5px; font-weight:900; color:#ffe2ae; }
+      .dl-job-s { display:block; font-size:11.5px; font-weight:700; color:#cfd6c4; margin-top:3px; line-height:1.5; }
+      .dl-job-r { display:block; font-size:11.5px; font-weight:800; color:#ff9a8a; margin-top:3px; }
+      #dlmapcv { width:100%; height:auto; border-radius:10px; display:block; }
+      #dlmapnote { font-size:11.5px; font-weight:700; color:#cfd6c4; margin-top:8px; line-height:1.5; }
       /* trial (test-fire) weapon picker cards */
       #trialselect { background: #05060a; }
       #trialselect .shopwrap { max-width: 430px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; min-height: 0; flex: 1; }
@@ -3347,10 +3370,26 @@
       </div>
     </div>
     <button id="dlskip" type="button"></button>
-    <div id="dlcraft">
-      <button type="button" data-craft="turret">自動機銃を作らせる<small>部品1＋素材2・60秒</small></button>
-      <button type="button" data-craft="fence">柵を補強させる<small>素材2・45秒</small></button>
-      <button type="button" data-craft="ammo">弾薬箱を作らせる<small>素材1・30秒</small></button>
+    <button id="dlact" type="button"></button>
+    <div id="dlchannel"><div id="dlchlabel"></div><div id="dlchbar"><div id="dlchfill"></div></div></div>
+    <div id="dltools">
+      <button type="button" id="dlmapbtn">地図</button>
+      <button type="button" id="dldetect">探知機</button>
+      <button type="button" id="dlzoom">双眼鏡</button>
+      <button type="button" id="dlradio">無線で指示</button>
+    </div>
+    <div id="dlmenu">
+      <div class="dl-sheet">
+        <div class="dl-sheet-h"><span id="dlmenutitle"></span><button type="button" id="dlmenuclose">閉じる</button></div>
+        <div id="dlmenulist"></div>
+      </div>
+    </div>
+    <div id="dlmap">
+      <div class="dl-sheet">
+        <div class="dl-sheet-h"><span>手描き地図</span><button type="button" id="dlmapclose">閉じる</button></div>
+        <canvas id="dlmapcv" width="640" height="640"></canvas>
+        <div id="dlmapnote"></div>
+      </div>
     </div>
     <div id="dlresult">
       <div class="dl-card">
@@ -3423,7 +3462,7 @@
         <button class="modebtn drill" data-mode="drill" type="button"><span class="mleft"><span class="mt">射撃教習</span><span class="msub2">構えとリロード・3射座</span></span></button>
         <button class="modebtn trial" data-mode="trial" type="button"><span class="mleft"><span class="mt">試射</span><span class="msub2"><span id="trialsub">全武器・時間無制限</span></span></span><span class="mbest" data-best="trial"></span></button>
         <button class="modebtn open" data-mode="open" type="button"><span class="mleft"><span class="mt">自由移動テスト</span><span class="msub2">開けた草原を歩く・左スティック移動／右スワイプ視点</span></span></button>
-        <button class="modebtn dayloop" data-mode="dayloop" type="button"><span class="mleft"><span class="mt">1日ループ テスト</span><span class="msub2">昼5分集める・夜3分拠点を守る／味方3人</span></span></button>
+        <button class="modebtn dayloop" data-mode="dayloop" type="button"><span class="mleft"><span class="mt">1日ループ テスト</span><span class="msub2">280m・狩猟と探索の昼5分／夜3分拠点防衛・味方3人</span></span></button>
         <button class="modebtn " data-mode="oneshot" type="button"><span class="mleft"><span class="mt">一発勝負</span><span class="msub2">1発だけ・20秒</span></span><span class="mbest" data-best="oneshot"></span></button>
       </div>
     </div>
@@ -14602,32 +14641,4 @@ var MeshoptDecoder = (function () {
         var g = new THREE.Group();
         var variant = wi === 7 ? 'l96' : wi === 8 ? 'svd' : 'm700';
         /* P0: a Remington 700 (oiled walnut sporter stock, cheek riser,
-           blued tapered barrel), an AI L96 (green chassis with thumbhole
-           + skeleton butt, fluted barrel, box magazine) and an SVD (wood
-           furniture, gas tube over the barrel, offset PSO-style scope,
-           curved magazine). INVARIANTS: the bolt group rests at
-           (0.032,0.02,0.09) with rotation.z=-0.4 — the bolt-cycle code
-           drives position.z / rotation.z from exactly there. */
-        var barrelMat = variant === 'l96' ? MAT.parker : MAT.blued;
-        var barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.015, 0.55, 12), barrelMat);
-        barrel.rotation.x = Math.PI / 2; barrel.position.set(0, 0.03, -0.3); barrel.castShadow = true; g.add(barrel);
-        if (variant === 'm700') cylZ(0.0105, 0.013, 0.2, MAT.blued, 0, 0.03, -0.62, g); /* tapered muzzle section */
-        if (variant === 'l96') for (var fl = 0; fl < 3; fl++) box(0.004, 0.004, 0.4, MAT.gunDark, (fl - 1) * 0.009, 0.042, -0.32, g); /* barrel fluting */
-        if (variant === 'svd') {
-          cylZ(0.008, 0.008, 0.44, MAT.steelSatin, 0, 0.062, -0.28, g);          /* gas tube above the barrel */
-          cylZ(0.016, 0.016, 0.07, MAT.blued, 0, 0.03, -0.6, g);                 /* slotted flash hider body */
-          for (var sl2 = 0; sl2 < 3; sl2++) box(0.036, 0.006, 0.012, MAT.gunDark, 0, 0.03, -0.62 + sl2 * 0.02, g);
-        }
-        box(0.045, 0.06, 0.3, variant === 'l96' ? MAT.parker : MAT.gunDark, 0, 0.01, 0.02, g, true); /* receiver */
-        var bolt = grp(0.032, 0.02, 0.09, g); bolt.rotation.z = -0.4;
-        box(0.034, 0.011, 0.011, MAT.steelSatin, 0.014, 0, 0, bolt);             /* bolt handle arm */
-        var knob = new THREE.Mesh(new THREE.SphereGeometry(variant === 'l96' ? 0.013 : 0.011, 10, 8), variant === 'l96' ? MAT.polyBlack : MAT.steelSatin);
-        knob.position.set(0.036, -0.006, 0); knob.scale.set(1, 0.9, 1.25); bolt.add(knob); /* round bolt knob */
-        var brake = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.017, 0.05, 12), MAT.gunDark);
-        brake.rotation.x = Math.PI / 2; brake.position.set(0, 0.03, -0.6); g.add(brake);
-        if (variant === 'l96') { box(0.006, 0.02, 0.03, MAT.gunDark, -0.014, 0.045, -0.585, g); box(0.006, 0.02, 0.03, MAT.gunDark, 0.014, 0.045, -0.585, g); } /* brake side ports */
-        /* scope: standard tube for the 700, a fat military tube for the
-           L96, an offset PSO-style unit with a rubber eyecup for the SVD */
-        var scX = variant === 'svd' ? -0.012 : 0, scR = variant === 'l96' ? 0.025 : 0.021;
-        var scopeTube = new THREE.Mesh(new THREE.CylinderGeometry(scR, scR, 0.19, 14), MAT.gunDark);
-        scopeTube.rotation.x = Math.PI / 2; scopeTube.posit
+           blued tapered barrel), an AI L96 (green chassis with thum
