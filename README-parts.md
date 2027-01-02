@@ -1,4 +1,4 @@
 index.html は容量のため part-00 から part-05 に分割して保存しています。連結すると元の index.html になります。
 
-sr-build: 2027-01-02 16:17 JST meta（近接武器 M1-M7 実装入り）
-assembled bytes: 10731208 / sha256: 48f378911a3fd8cc59fede954d86a731552ced07143c7254fd685c1f730e812a
+sr-build: 2027-01-02 20:12 JST（初期武器最弱固定・近接エフェクト修正入り）
+assembled bytes: 10739753 / sha256: 84b50c26e06ee96206d852d8308bcc49187ccc76c2c3f7508a0ee372f880208e
